@@ -1,0 +1,250 @@
+{
+  "instrucao": "Escolha a opção mais próxima do seu dia a dia. Não existe resposta certa.",
+  "descricoes": {
+    "tecnologia": "Suas respostas indicam preferência por raciocínio lógico, trabalho com dados e construção de soluções. Perfis assim se adaptam bem a cursos que combinam matemática aplicada e projeto.",
+    "saude": "Suas respostas indicam interesse em cuidar de pessoas e entender o corpo humano. Perfis assim se adaptam bem a cursos com muita prática, estágios e contato direto com pacientes.",
+    "educacao": "Suas respostas indicam gosto por comunicar, explicar e acompanhar a evolução de outras pessoas. Perfis assim se adaptam bem a licenciaturas e cursos ligados à formação."
+  },
+  "perguntas": [
+    {
+      "id": "p-01",
+      "numero": 1,
+      "categoria": "Interesses e rotina de estudo",
+      "enunciado": "Qual matéria da escola você estuda com mais vontade?",
+      "alternativas": [
+        { "id": "p-01-a", "letra": "A", "texto": "Matemática", "area": "tecnologia" },
+        { "id": "p-01-b", "letra": "B", "texto": "Biologia", "area": "saude" },
+        { "id": "p-01-c", "letra": "C", "texto": "Português e redação", "area": "educacao" },
+        { "id": "p-01-d", "letra": "D", "texto": "Física", "area": "tecnologia" }
+      ]
+    },
+    {
+      "id": "p-02",
+      "numero": 2,
+      "categoria": "Interesses e rotina de estudo",
+      "enunciado": "No tempo livre, o que mais prende a sua atenção?",
+      "alternativas": [
+        { "id": "p-02-a", "letra": "A", "texto": "Jogos, aplicativos e como eles são feitos", "area": "tecnologia" },
+        { "id": "p-02-b", "letra": "B", "texto": "Séries e vídeos sobre medicina e corpo humano", "area": "saude" },
+        { "id": "p-02-c", "letra": "C", "texto": "Ajudar amigos a estudar para uma prova", "area": "educacao" },
+        { "id": "p-02-d", "letra": "D", "texto": "Esportes e cuidados com a saúde", "area": "saude" }
+      ]
+    },
+    {
+      "id": "p-03",
+      "numero": 3,
+      "categoria": "Interesses e rotina de estudo",
+      "enunciado": "Como você prefere aprender algo novo?",
+      "alternativas": [
+        { "id": "p-03-a", "letra": "A", "texto": "Testando na prática até funcionar", "area": "tecnologia" },
+        { "id": "p-03-b", "letra": "B", "texto": "Observando alguém mais experiente", "area": "saude" },
+        { "id": "p-03-c", "letra": "C", "texto": "Lendo e depois explicando com as minhas palavras", "area": "educacao" },
+        { "id": "p-03-d", "letra": "D", "texto": "Montando esquemas e resumos", "area": "educacao" }
+      ]
+    },
+    {
+      "id": "p-04",
+      "numero": 4,
+      "categoria": "Interesses e rotina de estudo",
+      "enunciado": "Que tipo de notícia você abre primeiro?",
+      "alternativas": [
+        { "id": "p-04-a", "letra": "A", "texto": "Lançamentos de tecnologia e inteligência artificial", "area": "tecnologia" },
+        { "id": "p-04-b", "letra": "B", "texto": "Descobertas científicas sobre saúde", "area": "saude" },
+        { "id": "p-04-c", "letra": "C", "texto": "Mudanças na educação e no ENEM", "area": "educacao" },
+        { "id": "p-04-d", "letra": "D", "texto": "Novas startups e empresas", "area": "tecnologia" }
+      ]
+    },
+    {
+      "id": "p-05",
+      "numero": 5,
+      "categoria": "Interesses e rotina de estudo",
+      "enunciado": "Em um trabalho em grupo, qual parte você assume?",
+      "alternativas": [
+        { "id": "p-05-a", "letra": "A", "texto": "Montar a apresentação e as planilhas", "area": "tecnologia" },
+        { "id": "p-05-b", "letra": "B", "texto": "Cuidar para que todos estejam bem e participando", "area": "saude" },
+        { "id": "p-05-c", "letra": "C", "texto": "Apresentar o trabalho para a turma", "area": "educacao" },
+        { "id": "p-05-d", "letra": "D", "texto": "Pesquisar e organizar as fontes", "area": "educacao" }
+      ]
+    },
+    {
+      "id": "p-06",
+      "numero": 6,
+      "categoria": "Interesses e rotina de estudo",
+      "enunciado": "Qual desafio você acharia mais divertido?",
+      "alternativas": [
+        { "id": "p-06-a", "letra": "A", "texto": "Descobrir por que um programa está dando erro", "area": "tecnologia" },
+        { "id": "p-06-b", "letra": "B", "texto": "Entender o que causa um sintoma", "area": "saude" },
+        { "id": "p-06-c", "letra": "C", "texto": "Fazer alguém com dificuldade aprender um conteúdo", "area": "educacao" },
+        { "id": "p-06-d", "letra": "D", "texto": "Montar um circuito ou robô simples", "area": "tecnologia" }
+      ]
+    },
+    {
+      "id": "p-07",
+      "numero": 7,
+      "categoria": "Interesses e rotina de estudo",
+      "enunciado": "Qual dessas atividades te dá mais satisfação?",
+      "alternativas": [
+        { "id": "p-07-a", "letra": "A", "texto": "Entender como um sistema funciona por dentro e melhorá-lo", "area": "tecnologia" },
+        { "id": "p-07-b", "letra": "B", "texto": "Cuidar de pessoas e acompanhar a evolução delas", "area": "saude" },
+        { "id": "p-07-c", "letra": "C", "texto": "Resolver problemas com lógica, dados e tecnologia", "area": "tecnologia" },
+        { "id": "p-07-d", "letra": "D", "texto": "Explicar um assunto até a outra pessoa entender de verdade", "area": "educacao" }
+      ]
+    },
+    {
+      "id": "p-08",
+      "numero": 8,
+      "categoria": "Estilo de trabalho",
+      "enunciado": "Onde você se imagina trabalhando no dia a dia?",
+      "alternativas": [
+        { "id": "p-08-a", "letra": "A", "texto": "Em um escritório ou de casa, no computador", "area": "tecnologia" },
+        { "id": "p-08-b", "letra": "B", "texto": "Em um hospital, clínica ou laboratório", "area": "saude" },
+        { "id": "p-08-c", "letra": "C", "texto": "Em uma escola ou universidade", "area": "educacao" },
+        { "id": "p-08-d", "letra": "D", "texto": "Em um laboratório de pesquisa", "area": "saude" }
+      ]
+    },
+    {
+      "id": "p-09",
+      "numero": 9,
+      "categoria": "Estilo de trabalho",
+      "enunciado": "Você prefere trabalhar…",
+      "alternativas": [
+        { "id": "p-09-a", "letra": "A", "texto": "Concentrado, com tempo para resolver problemas complexos", "area": "tecnologia" },
+        { "id": "p-09-b", "letra": "B", "texto": "Em contato direto com pacientes", "area": "saude" },
+        { "id": "p-09-c", "letra": "C", "texto": "Conversando com grupos de pessoas", "area": "educacao" },
+        { "id": "p-09-d", "letra": "D", "texto": "Em equipe, criando produtos juntos", "area": "tecnologia" }
+      ]
+    },
+    {
+      "id": "p-10",
+      "numero": 10,
+      "categoria": "Estilo de trabalho",
+      "enunciado": "Qual rotina parece mais com você?",
+      "alternativas": [
+        { "id": "p-10-a", "letra": "A", "texto": "Cada dia um problema diferente para resolver", "area": "tecnologia" },
+        { "id": "p-10-b", "letra": "B", "texto": "Plantões, atendimentos e cuidado contínuo", "area": "saude" },
+        { "id": "p-10-c", "letra": "C", "texto": "Planejar aulas e acompanhar turmas", "area": "educacao" },
+        { "id": "p-10-d", "letra": "D", "texto": "Acompanhar a evolução de cada pessoa", "area": "educacao" }
+      ]
+    },
+    {
+      "id": "p-11",
+      "numero": 11,
+      "categoria": "Estilo de trabalho",
+      "enunciado": "O que te deixaria mais orgulhoso no fim do dia?",
+      "alternativas": [
+        { "id": "p-11-a", "letra": "A", "texto": "Ver um sistema que eu construí funcionando", "area": "tecnologia" },
+        { "id": "p-11-b", "letra": "B", "texto": "Saber que ajudei alguém a se recuperar", "area": "saude" },
+        { "id": "p-11-c", "letra": "C", "texto": "Perceber que um aluno finalmente entendeu", "area": "educacao" },
+        { "id": "p-11-d", "letra": "D", "texto": "Ter automatizado uma tarefa chata", "area": "tecnologia" }
+      ]
+    },
+    {
+      "id": "p-12",
+      "numero": 12,
+      "categoria": "Estilo de trabalho",
+      "enunciado": "Como você lida com situações de pressão?",
+      "alternativas": [
+        { "id": "p-12-a", "letra": "A", "texto": "Analiso os dados com calma antes de agir", "area": "tecnologia" },
+        { "id": "p-12-b", "letra": "B", "texto": "Mantenho a calma e cuido de quem precisa", "area": "saude" },
+        { "id": "p-12-c", "letra": "C", "texto": "Organizo as pessoas para resolverem juntas", "area": "educacao" },
+        { "id": "p-12-d", "letra": "D", "texto": "Ajo rápido e ajusto depois", "area": "saude" }
+      ]
+    },
+    {
+      "id": "p-13",
+      "numero": 13,
+      "categoria": "Estilo de trabalho",
+      "enunciado": "Qual ferramenta você gostaria de dominar?",
+      "alternativas": [
+        { "id": "p-13-a", "letra": "A", "texto": "Uma linguagem de programação", "area": "tecnologia" },
+        { "id": "p-13-b", "letra": "B", "texto": "Equipamentos de diagnóstico", "area": "saude" },
+        { "id": "p-13-c", "letra": "C", "texto": "Técnicas de ensino e oratória", "area": "educacao" },
+        { "id": "p-13-d", "letra": "D", "texto": "Ferramentas de análise de dados", "area": "tecnologia" }
+      ]
+    },
+    {
+      "id": "p-14",
+      "numero": 14,
+      "categoria": "Estilo de trabalho",
+      "enunciado": "Que tipo de problema você prefere resolver?",
+      "alternativas": [
+        { "id": "p-14-a", "letra": "A", "texto": "Problemas lógicos, com uma solução exata", "area": "tecnologia" },
+        { "id": "p-14-b", "letra": "B", "texto": "Problemas que envolvem o bem-estar das pessoas", "area": "saude" },
+        { "id": "p-14-c", "letra": "C", "texto": "Problemas de comunicação e convivência", "area": "educacao" },
+        { "id": "p-14-d", "letra": "D", "texto": "Problemas de aprendizagem", "area": "educacao" }
+      ]
+    },
+    {
+      "id": "p-15",
+      "numero": 15,
+      "categoria": "Expectativas para o futuro",
+      "enunciado": "Daqui a dez anos, o que você quer ter construído?",
+      "alternativas": [
+        { "id": "p-15-a", "letra": "A", "texto": "Um produto digital usado por muita gente", "area": "tecnologia" },
+        { "id": "p-15-b", "letra": "B", "texto": "Uma carreira cuidando da saúde das pessoas", "area": "saude" },
+        { "id": "p-15-c", "letra": "C", "texto": "Uma trajetória formando outras pessoas", "area": "educacao" },
+        { "id": "p-15-d", "letra": "D", "texto": "Minha própria empresa de tecnologia", "area": "tecnologia" }
+      ]
+    },
+    {
+      "id": "p-16",
+      "numero": 16,
+      "categoria": "Expectativas para o futuro",
+      "enunciado": "O que mais pesa na escolha de uma profissão?",
+      "alternativas": [
+        { "id": "p-16-a", "letra": "A", "texto": "Mercado em crescimento e bons salários", "area": "tecnologia" },
+        { "id": "p-16-b", "letra": "B", "texto": "Fazer diferença na vida das pessoas", "area": "saude" },
+        { "id": "p-16-c", "letra": "C", "texto": "Compartilhar conhecimento", "area": "educacao" },
+        { "id": "p-16-d", "letra": "D", "texto": "Estabilidade e propósito", "area": "saude" }
+      ]
+    },
+    {
+      "id": "p-17",
+      "numero": 17,
+      "categoria": "Expectativas para o futuro",
+      "enunciado": "Como você se vê estudando na faculdade?",
+      "alternativas": [
+        { "id": "p-17-a", "letra": "A", "texto": "Em laboratórios de informática e projetos práticos", "area": "tecnologia" },
+        { "id": "p-17-b", "letra": "B", "texto": "Em aulas práticas, estágios e atendimentos", "area": "saude" },
+        { "id": "p-17-c", "letra": "C", "texto": "Em estágios em escolas e projetos sociais", "area": "educacao" },
+        { "id": "p-17-d", "letra": "D", "texto": "Em grupos de pesquisa", "area": "saude" }
+      ]
+    },
+    {
+      "id": "p-18",
+      "numero": 18,
+      "categoria": "Expectativas para o futuro",
+      "enunciado": "Qual impacto você quer deixar na sua cidade?",
+      "alternativas": [
+        { "id": "p-18-a", "letra": "A", "texto": "Serviços públicos mais rápidos e digitais", "area": "tecnologia" },
+        { "id": "p-18-b", "letra": "B", "texto": "Mais acesso a atendimento de saúde", "area": "saude" },
+        { "id": "p-18-c", "letra": "C", "texto": "Escolas melhores para todos", "area": "educacao" },
+        { "id": "p-18-d", "letra": "D", "texto": "Mais oportunidades para os jovens", "area": "educacao" }
+      ]
+    },
+    {
+      "id": "p-19",
+      "numero": 19,
+      "categoria": "Expectativas para o futuro",
+      "enunciado": "Se pudesse fazer um curso extra agora, qual seria?",
+      "alternativas": [
+        { "id": "p-19-a", "letra": "A", "texto": "Programação para iniciantes", "area": "tecnologia" },
+        { "id": "p-19-b", "letra": "B", "texto": "Primeiros socorros", "area": "saude" },
+        { "id": "p-19-c", "letra": "C", "texto": "Didática e oratória", "area": "educacao" },
+        { "id": "p-19-d", "letra": "D", "texto": "Robótica", "area": "tecnologia" }
+      ]
+    },
+    {
+      "id": "p-20",
+      "numero": 20,
+      "categoria": "Expectativas para o futuro",
+      "enunciado": "Qual frase combina mais com você?",
+      "alternativas": [
+        { "id": "p-20-a", "letra": "A", "texto": "“Gosto de entender como as coisas funcionam.”", "area": "tecnologia" },
+        { "id": "p-20-b", "letra": "B", "texto": "“Gosto de cuidar das pessoas.”", "area": "saude" },
+        { "id": "p-20-c", "letra": "C", "texto": "“Gosto de ensinar o que eu sei.”", "area": "educacao" },
+        { "id": "p-20-d", "letra": "D", "texto": "“Gosto de criar coisas novas.”", "area": "tecnologia" }
+      ]
+    }
+  ]
+}
