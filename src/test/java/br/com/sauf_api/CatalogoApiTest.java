@@ -22,6 +22,7 @@ import br.com.sauf_api.oferta.Opcao;
 import br.com.sauf_api.sisu.NotaCorteSisu;
 import br.com.sauf_api.sisu.NotaCorteSisuRepository;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -217,6 +218,44 @@ class CatalogoApiTest {
         mvc.perform(get("/api/v1/cursos").param("sort", "inexistente"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fields.sort").exists());
+    }
+
+    @Test
+    void destaquesSaoOsCursosEmMaisUniversidades() throws Exception {
+        Instituicao utfpr = instituicao(588, "Universidade Tecnológica Federal do Paraná", "UTFPR", "Curitiba");
+        Curso agronomia = cursos.save(new Curso("Agronomia", area("08")));
+        oferta(agronomia, uem, "uem:agronomia:maringa:integral", Modalidade.PRESENCIAL, 10, 1005, null);
+        oferta(agronomia, uel, "uel:agronomia:londrina:integral", Modalidade.PRESENCIAL, 10, 1006, null);
+        oferta(agronomia, utfpr, "utfpr:agronomia:curitiba:integral", Modalidade.PRESENCIAL, 10, 1007, null);
+        // Oferta desativada não conta: Zootecnia fica de fora mesmo estando em 3 universidades
+        Curso zootecnia = cursos.save(new Curso("Zootecnia", area("08")));
+        for (Instituicao i : List.of(uem, uel, utfpr)) {
+            String chave = i.getSigla().toLowerCase() + ":zootecnia";
+            oferta(zootecnia, i, chave, Modalidade.PRESENCIAL, 10, 1100 + i.getCodigoEmec(), null);
+            OfertaCurso desativada = ofertas.findByInstituicaoIdAndChave(i.getId(), chave).orElseThrow();
+            desativada.setAtiva(false);
+            ofertas.save(desativada);
+        }
+
+        mvc.perform(get("/api/v1/cursos/destaques"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(3)))
+                .andExpect(jsonPath("$[0].nome").value("Agronomia"))
+                .andExpect(jsonPath("$[0].totalUniversidades").value(3))
+                // Empate em 2 universidades: pelo nome
+                .andExpect(jsonPath("$[1].nome").value("Biomedicina"))
+                .andExpect(jsonPath("$[1].notaCorteSisuMedia").value(705.25))
+                .andExpect(jsonPath("$[2].nome").value("Engenharia de Software"));
+
+        mvc.perform(get("/api/v1/cursos/destaques").param("limite", "1"))
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].nome").value("Agronomia"));
+
+        mvc.perform(get("/api/v1/cursos/destaques").param("limite", "0"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.limite").exists());
+        mvc.perform(get("/api/v1/cursos/destaques").param("limite", "13"))
+                .andExpect(status().isBadRequest());
     }
 
     private Area area(String codigoCine) {

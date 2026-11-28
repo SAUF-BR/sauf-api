@@ -279,6 +279,7 @@ Implementam a D-55 e a ADR-005 do front. Fecham a P-09 e a P-10.
 | Código | Decisão | Motivo |
 |---|---|---|
 | D-110 | **Produção da API no Railway (plano Trial) com Docker, e e-mail pela API HTTP do Brevo** (decisão do Carlos em 28/11/2026; responde a P-15). `Dockerfile` em dois estágios (Maven + JRE 21), `railway.json` com health check em `/api/v1/areas`, `server.port=${PORT:8080}` e pool do Hikari configurável (`SAUF_DB_POOL_MAX`). O envio de e-mail escolhe a implementação por `SAUF_MAIL_PROVEDOR`: `smtp` (padrão, Mailpit/Gmail, nada muda no dev) ou `brevo` (`BrevoEnvioEmail`, `POST https://api.brevo.com/v3/smtp/email` com `SAUF_BREVO_API_KEY`; o remetente de `SAUF_MAIL_FROM` precisa estar verificado no Brevo). Com `brevo` e sem chave, a API não sobe. Passo a passo em [`docs/DEPLOY.md`](DEPLOY.md). | O Railway Trial (US$ 5 por 30 dias, até 1 GB de RAM) cobre a banca de 1 e 2/12 sem custo, mas bloqueia SMTP no Free, Trial e Hobby (só o Pro libera). O Brevo grátis envia 300 e-mails por dia e aceita remetente verificado por e-mail, sem domínio. |
+| D-111 | **Cursos em destaque da Home = os oferecidos em mais universidades** (28/11/2026, TR-389, decisão do Carlos). `GET /api/v1/cursos/destaques?limite=` (público; padrão 3, de 1 a 12, fora disso **400** em `fields.limite`) devolve uma lista de `CursoResumo`, o mesmo formato da listagem, ordenada pelo número de universidades com **oferta ativa** do curso (maior primeiro) e, no empate, pelo nome. Não é personalizado: a Home mostra "Cursos em destaque" para todos, logados ou não, até existirem preferências na conta. Sem migration (a contagem sai de `oferta_curso`). | A Home precisava de um critério de destaque; o curso presente em mais universidades é o que mais interessa a quem está comparando opções. |
 
 ## 3. Estrutura da v1 (implementada)
 
@@ -355,6 +356,7 @@ Primeira versão do código, em `src/main`. Pode mudar com as próximas decisõe
 | Rota | Uso no front |
 |---|---|
 | `GET /api/v1/cursos` | Listagem do catálogo (tela de cursos), paginada, com filtros `area`, `modalidade`, `grau`, `duracaoSemestres`, `uf`, `cidade`, `busca`. Cada item traz `totalUniversidades`, `modalidades`, `graus`, duração mínima/máxima em semestres e a menor nota de corte, calculados só com as ofertas que passam nos filtros. Sem filtro de nota de corte por enquanto (ver seção 4). |
+| `GET /api/v1/cursos/destaques?limite=` | Cursos em destaque da Home: os oferecidos em mais universidades, empate pelo nome (padrão 3, até 12) (D-111). |
 | `GET /api/v1/cursos/{id}` | Detalhe do curso genérico (aceita `uf`/`cidade` para os números da região). |
 | `GET /api/v1/cursos/{id}/ofertas` | Universidades que ofertam o curso, uma por página do site, com `opcoes` (`grau` + `turno`), o texto `sobre` (D-37) e o link "acessar o site". Filtros `modalidade`, `grau`, `uf`, `cidade`. |
 | `GET /api/v1/universidades` | Listagem de universidades, paginada (12 por página, por nome), com filtros `busca`, `uf`, `cidade`, `tipo`, `modalidade` e `notaMec` (D-59 a D-61). |
