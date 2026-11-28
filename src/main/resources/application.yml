@@ -11,6 +11,8 @@ spring:
     # requisição por 30 s até o front desistir sozinho
     hikari:
       connection-timeout: 5000
+      # Produção no Supabase (pooler) e com pouca RAM: poucas conexões bastam (D-110)
+      maximum-pool-size: ${SAUF_DB_POOL_MAX:10}
   jpa:
     open-in-view: false
     hibernate:
@@ -43,9 +45,17 @@ spring:
       max-file-size: 2MB
       max-request-size: 3MB
 
+# Porta: o Railway (e o Render) passam a porta na variável PORT (D-110); local continua 8080
+server:
+  port: ${PORT:8080}
+
 sauf:
   mail:
     remetente: ${SAUF_MAIL_FROM:SAUF <nao-responda@sauf.local>}
+    # smtp (padrão, Mailpit/Gmail) ou brevo (API HTTP, para hospedagens que bloqueiam SMTP)
+    provedor: ${SAUF_MAIL_PROVEDOR:smtp}
+    brevo:
+      api-key: ${SAUF_BREVO_API_KEY:}
   # Login (D-84): segredo do JWT (32+ bytes em base64, obrigatório), duração da sessão e
   # cookie Secure (true em produção, com HTTPS)
   auth:

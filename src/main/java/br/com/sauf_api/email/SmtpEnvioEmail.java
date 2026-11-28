@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -14,8 +15,10 @@ import org.springframework.stereotype.Component;
 /**
  * Envio por SMTP (D-88). Local: Mailpit do docker-compose (localhost:1025, caixa em
  * http://localhost:8025). Produção: qualquer SMTP configurado nas variáveis SAUF_MAIL_*.
+ * É o padrão; com SAUF_MAIL_PROVEDOR=brevo o envio passa para a API HTTP (BrevoEnvioEmail).
  */
 @Component
+@ConditionalOnProperty(prefix = "sauf.mail", name = "provedor", havingValue = "smtp", matchIfMissing = true)
 public class SmtpEnvioEmail implements EnvioEmail {
 
     private static final Logger log = LoggerFactory.getLogger(SmtpEnvioEmail.class);
