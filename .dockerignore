@@ -1,0 +1,11 @@
+# Nada de segredos nem lixo de build na imagem
+.env
+.env.*
+!.env.example
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+docs/
+scripts/

@@ -273,6 +273,12 @@ Implementam a D-55 e a ADR-005 do front. Fecham a P-09 e a P-10.
 > `TR-343-dados-manuais-ies` entrarem, subir a API da `main` contra o Supabase exige
 > `SPRING_FLYWAY_IGNORE_MIGRATION_PATTERNS='*:missing'` só nesse processo.
 
+### Deploy (28/11/2026)
+
+| Código | Decisão | Motivo |
+|---|---|---|
+| D-110 | **Produção da API no Railway (plano Trial) com Docker, e e-mail pela API HTTP do Brevo** (decisão do Carlos em 28/11/2026; responde a P-15). `Dockerfile` em dois estágios (Maven + JRE 21), `railway.json` com health check em `/api/v1/areas`, `server.port=${PORT:8080}` e pool do Hikari configurável (`SAUF_DB_POOL_MAX`). O envio de e-mail escolhe a implementação por `SAUF_MAIL_PROVEDOR`: `smtp` (padrão, Mailpit/Gmail, nada muda no dev) ou `brevo` (`BrevoEnvioEmail`, `POST https://api.brevo.com/v3/smtp/email` com `SAUF_BREVO_API_KEY`; o remetente de `SAUF_MAIL_FROM` precisa estar verificado no Brevo). Com `brevo` e sem chave, a API não sobe. Passo a passo em [`docs/DEPLOY.md`](DEPLOY.md). | O Railway Trial (US$ 5 por 30 dias, até 1 GB de RAM) cobre a banca de 1 e 2/12 sem custo, mas bloqueia SMTP no Free, Trial e Hobby (só o Pro libera). O Brevo grátis envia 300 e-mails por dia e aceita remetente verificado por e-mail, sem domínio. |
+
 ## 3. Estrutura da v1 (implementada)
 
 Primeira versão do código, em `src/main`. Pode mudar com as próximas decisões.
@@ -469,7 +475,7 @@ aberta e pode mudar sem esforço grande.
 | P-12 | **Formas de ingresso e próximos prazos/editais** por universidade. | `FormaIngresso` não tem relação no DER. Próximo prazo resolvido pela D-105 (vem do calendário); formas de ingresso continuam sem fonte. |
 | ~~P-13~~ | **"Na sua região"**: localização do usuário ou filtro de UF/cidade? | Resolvido: D-42 (UF do perfil). |
 | P-14 | **Conteúdo dos simulados.** | Planos: D-54. Gateway de pagamento: Stripe (ADR-BE-016, D-69 a D-77). Falta só o conteúdo dos simulados. |
-| P-15 | **Deploy** da API e **agendamento** do scraper. | Onde rodam e com que frequência. |
+| P-15 | **Deploy** da API e **agendamento** do scraper. | API: Railway (D-110). Falta o agendamento do scraper. |
 | P-16 | **Ambientes**: um projeto Supabase ou dev e produção separados. | — |
 | P-17 | **Histórico** de alterações de ofertas. | Sugestão para a v1: só o valor atual e a data da última coleta. |
 | P-18 | **Branches e PRs**: quando sair da `main`, qual fluxo e padrão de commit (`TR-xxx`)? | Depende dos cards (D-11). |

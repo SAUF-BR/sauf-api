@@ -3,6 +3,11 @@
 API do SAUF-BR (Java 21 + Spring Boot 4 + PostgreSQL: local em Docker ou Supabase). Decisões e pendências em
 [docs/DECISOES.md](docs/DECISOES.md).
 
+## Deploy
+
+Produção no Railway (Docker) com Supabase e e-mail pelo Brevo: passo a passo em
+[docs/DEPLOY.md](docs/DEPLOY.md) (D-110).
+
 ## Rodando localmente
 
 1. Suba o banco local com Docker (seção abaixo). Para usar o Supabase compartilhado, copie a
