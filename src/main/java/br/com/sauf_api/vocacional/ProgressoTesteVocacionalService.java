@@ -44,6 +44,12 @@ public class ProgressoTesteVocacionalService {
     }
 
     @Transactional
+    public void apagarResposta(UUID usuarioId, String perguntaId) {
+        catalogo.exigirPergunta(perguntaId);
+        respostas.deleteById(new RespostaTesteVocacional.Id(usuarioId, perguntaId));
+    }
+
+    @Transactional
     public int apagarRespostas(UUID usuarioId) {
         return respostas.deleteByUsuarioId(usuarioId);
     }
