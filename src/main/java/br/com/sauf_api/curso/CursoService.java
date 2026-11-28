@@ -13,7 +13,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -84,6 +87,22 @@ public class CursoService {
 
         return Pagina.de(pagina, c -> CursoResumo.de(
                 c, numeros.getOrDefault(c.getId(), SEM_OFERTAS), medias.get(c.getId()), imagemDaArea(c, imagensAreas)));
+    }
+
+    /** Cursos em destaque na Home: os oferecidos em mais universidades (D-111). */
+    public List<CursoResumo> destaques(int limite) {
+        List<UUID> ids = ofertas.cursosEmMaisUniversidades(PageRequest.of(0, limite));
+        Map<UUID, Curso> porId = cursos.findAllById(ids).stream()
+                .collect(Collectors.toMap(Curso::getId, Function.identity()));
+        var filtro = FiltroOfertas.vazio();
+        var numeros = estatisticas.porCurso(ids, filtro);
+        var medias = sisu.media(estatisticas.codigosEmecPorCurso(ids, filtro));
+        var imagensAreas = imagens.urlsAreas();
+        return ids.stream()
+                .map(porId::get)
+                .map(c -> CursoResumo.de(
+                        c, numeros.getOrDefault(c.getId(), SEM_OFERTAS), medias.get(c.getId()), imagemDaArea(c, imagensAreas)))
+                .toList();
     }
 
     public CursoResumo detalhar(UUID id, FiltroOfertas filtro) {

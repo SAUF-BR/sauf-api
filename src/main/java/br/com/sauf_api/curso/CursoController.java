@@ -1,12 +1,14 @@
 
 package br.com.sauf_api.curso;
 
+import br.com.sauf_api.comum.DadosInvalidosException;
 import br.com.sauf_api.comum.Pagina;
 import br.com.sauf_api.oferta.FiltroOfertas;
 import br.com.sauf_api.oferta.Grau;
 import br.com.sauf_api.oferta.Modalidade;
 import br.com.sauf_api.oferta.OfertaResposta;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -22,6 +24,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class CursoController {
 
     private final CursoService service;
+
+    static final int MAXIMO_DESTAQUES = 12;
 
     public CursoController(CursoService service) {
         this.service = service;
@@ -45,6 +49,15 @@ public class CursoController {
                 new FiltroCursos(busca, area, ofertas, notaCorteMax),
                 pageable
         );
+    }
+
+    /** Cursos em destaque da Home: os oferecidos em mais universidades, empate pelo nome (D-111). */
+    @GetMapping("/destaques")
+    public List<CursoResumo> destaques(@RequestParam(defaultValue = "3") int limite) {
+        if (limite < 1 || limite > MAXIMO_DESTAQUES) {
+            throw new DadosInvalidosException("limite", "Use um limite entre 1 e " + MAXIMO_DESTAQUES);
+        }
+        return service.destaques(limite);
     }
 
     @GetMapping("/{id}")
