@@ -57,16 +57,19 @@ public class CatalogoPerguntasVocacional {
 
     /** A área da alternativa escolhida; usada para cachear na resposta e no cálculo do resultado. */
     public AreaVocacional areaDaAlternativa(String perguntaId, String alternativaId) {
-        Pergunta pergunta = porId.get(perguntaId);
-        if (pergunta == null) {
-            throw new RecursoNaoEncontradoException("Pergunta do teste vocacional não encontrada: " + perguntaId);
-        }
+        exigirPergunta(perguntaId);
         Alternativa alternativa = alternativasPorId.get(alternativaId);
         if (alternativa == null || !alternativa.id().startsWith(perguntaId + "-")) {
             throw new DadosInvalidosException(
                     "alternativaId", "alternativa " + alternativaId + " não pertence à pergunta " + perguntaId);
         }
         return alternativa.area();
+    }
+
+    public void exigirPergunta(String perguntaId) {
+        if (!porId.containsKey(perguntaId)) {
+            throw new RecursoNaoEncontradoException("Pergunta do teste vocacional não encontrada: " + perguntaId);
+        }
     }
 
     public record Pergunta(

@@ -49,6 +49,7 @@ public class SegurancaConfig {
                         .requestMatchers("/api/v1/simulados", "/api/v1/simulados/**").authenticated()
                         .requestMatchers("/api/v1/favoritos/**").authenticated()
                         .requestMatchers("/api/v1/notificacoes", "/api/v1/notificacoes/**").authenticated()
+                        .requestMatchers("/api/v1/teste-vocacional", "/api/v1/teste-vocacional/**").authenticated()
                         .anyRequest().permitAll())
                 .exceptionHandling(erros -> erros
                         .authenticationEntryPoint((request, response, e) -> responder(
