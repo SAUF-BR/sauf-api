@@ -51,11 +51,11 @@ class PagamentoModeloTest {
     void guardaPagamentoDaAssinaturaPeloIdDaInvoice() {
         Assinatura assinatura = assinaturas.saveAndFlush(
                 new Assinatura(Sessao.USUARIO_TESTE, Plano.PLUS, LocalDate.now().plusMonths(1)));
-        pagamentos.saveAndFlush(new Pagamento(assinatura.getId(), "in_teste_1", 1200, StatusPagamento.PAGO, Instant.now()));
+        pagamentos.saveAndFlush(new Pagamento(assinatura.getId(), "in_teste_1", 1000, StatusPagamento.PAGO, Instant.now()));
 
         Pagamento lido = pagamentos.findByStripeInvoiceId("in_teste_1").orElseThrow();
         assertThat(lido.getAssinaturaId()).isEqualTo(assinatura.getId());
-        assertThat(lido.getValorCentavos()).isEqualTo(1200);
+        assertThat(lido.getValorCentavos()).isEqualTo(1000);
         assertThat(lido.getStatus()).isEqualTo(StatusPagamento.PAGO);
     }
 
