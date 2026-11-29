@@ -7,6 +7,7 @@ import br.com.sauf_api.oferta.FiltroOfertas;
 import br.com.sauf_api.oferta.Grau;
 import br.com.sauf_api.oferta.Modalidade;
 import br.com.sauf_api.oferta.OfertaResposta;
+import io.swagger.v3.oas.annotations.Parameter;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
@@ -41,12 +42,17 @@ public class CursoController {
             @RequestParam(required = false) BigDecimal notaCorteMax,
             @RequestParam(required = false) String uf,
             @RequestParam(required = false) String cidade,
-            @PageableDefault(size = 12, sort = "nome", direction = Sort.Direction.ASC) Pageable pageable) {
+            @Parameter(description = "relevancia (padrão: em mais universidades primeiro, D-111), nome, nome-desc, "
+                    + "nota-corte-desc, nota-corte-asc (sem nota por último) ou duracao (menor primeiro); "
+                    + "empates pelo nome (D-113)")
+                    @RequestParam(defaultValue = "relevancia") OrdemCursos ordem,
+            @PageableDefault(size = 12) Pageable pageable) {
 
         var ofertas = new FiltroOfertas(modalidade, grau, duracaoSemestres, uf, cidade);
 
         return service.listar(
                 new FiltroCursos(busca, area, ofertas, notaCorteMax),
+                ordem,
                 pageable
         );
     }

@@ -221,6 +221,82 @@ class CatalogoApiTest {
     }
 
     @Test
+    void ordenaOCatalogoComEmpatePeloNomeENulosPorUltimo() throws Exception {
+        Instituicao utfpr = instituicao(588, "Universidade Tecnológica Federal do Paraná", "UTFPR", "Curitiba");
+        Curso agronomia = cursos.save(new Curso("Agronomia", area("08")));
+        oferta(agronomia, uem, "uem:agronomia:maringa:integral", Modalidade.PRESENCIAL, 10, 1005, null);
+        oferta(agronomia, uel, "uel:agronomia:londrina:integral", Modalidade.PRESENCIAL, 10, 1006, null);
+        oferta(agronomia, utfpr, "utfpr:agronomia:curitiba:integral", Modalidade.PRESENCIAL, 10, 1007, null);
+        Curso zootecnia = cursos.save(new Curso("Zootecnia", area("08")));
+        oferta(zootecnia, uem, "uem:zootecnia:maringa:integral", Modalidade.PRESENCIAL, 10, 1008, "650.00");
+
+        // Padrão: relevância (mais universidades primeiro), empate pelo nome
+        ordem(null, "Agronomia", "Biomedicina", "Engenharia de Software", "Zootecnia");
+        ordem("relevancia", "Agronomia", "Biomedicina", "Engenharia de Software", "Zootecnia");
+        ordem("nome", "Agronomia", "Biomedicina", "Engenharia de Software", "Zootecnia");
+        ordem("nome-desc", "Zootecnia", "Engenharia de Software", "Biomedicina", "Agronomia");
+        // Sem nota de corte vão por último, pelo nome
+        ordem("nota-corte-desc", "Biomedicina", "Zootecnia", "Agronomia", "Engenharia de Software");
+        ordem("nota-corte-asc", "Zootecnia", "Biomedicina", "Agronomia", "Engenharia de Software");
+        // Pela duração mínima (8 antes de 10), empate pelo nome
+        ordem("duracao", "Biomedicina", "Engenharia de Software", "Agronomia", "Zootecnia");
+
+        // A ordenação vale para todas as páginas, não só para a página atual
+        mvc.perform(get("/api/v1/cursos").param("ordem", "relevancia").param("size", "2").param("page", "1"))
+                .andExpect(jsonPath("$.totalElements").value(4))
+                .andExpect(jsonPath("$.content[0].nome").value("Engenharia de Software"))
+                .andExpect(jsonPath("$.content[0].totalUniversidades").value(2))
+                .andExpect(jsonPath("$.content[1].nome").value("Zootecnia"));
+    }
+
+    @Test
+    void ordenacaoCombinaComOsFiltros() throws Exception {
+        Curso agronomia = cursos.save(new Curso("Agronomia", area("08")));
+        oferta(agronomia, uem, "uem:agronomia:maringa:integral", Modalidade.PRESENCIAL, 10, 1005, null);
+        Curso zootecnia = cursos.save(new Curso("Zootecnia", area("08")));
+        oferta(zootecnia, uem, "uem:zootecnia:maringa:integral", Modalidade.PRESENCIAL, 10, 1008, "650.00");
+
+        mvc.perform(get("/api/v1/cursos").param("area", zootecnia.getArea().getId().toString())
+                        .param("ordem", "nota-corte-desc"))
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.content[0].nome").value("Zootecnia"))
+                .andExpect(jsonPath("$.content[1].nome").value("Agronomia"));
+
+        mvc.perform(get("/api/v1/cursos").param("notaCorteMax", "710").param("ordem", "nota-corte-asc"))
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.content[0].nome").value("Zootecnia"))
+                .andExpect(jsonPath("$.content[1].nome").value("Biomedicina"));
+
+        // Filtro das ofertas muda a relevância: em Maringá todos têm 1 universidade, então vale o nome
+        mvc.perform(get("/api/v1/cursos").param("cidade", "Maringá").param("ordem", "relevancia"))
+                .andExpect(jsonPath("$.content[0].nome").value("Agronomia"))
+                .andExpect(jsonPath("$.content[0].totalUniversidades").value(1));
+
+        mvc.perform(get("/api/v1/cursos").param("busca", "o").param("ordem", "nome-desc"))
+                .andExpect(jsonPath("$.content[0].nome").value("Zootecnia"));
+    }
+
+    @Test
+    void ordemInvalidaDevolve400EApareceNoSwagger() throws Exception {
+        mvc.perform(get("/api/v1/cursos").param("ordem", "aleatoria"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.ordem").exists());
+
+        mvc.perform(get("/api/v1/docs"))
+                .andExpect(jsonPath("$.paths['/api/v1/cursos'].get.parameters[*].name",
+                        org.hamcrest.Matchers.hasItem("ordem")));
+    }
+
+    private void ordem(String ordem, String... nomes) throws Exception {
+        var requisicao = get("/api/v1/cursos");
+        if (ordem != null) requisicao.param("ordem", ordem);
+        var resultado = mvc.perform(requisicao).andExpect(status().isOk());
+        for (int i = 0; i < nomes.length; i++) {
+            resultado.andExpect(jsonPath("$.content[" + i + "].nome").value(nomes[i]));
+        }
+    }
+
+    @Test
     void destaquesSaoOsCursosEmMaisUniversidades() throws Exception {
         Instituicao utfpr = instituicao(588, "Universidade Tecnológica Federal do Paraná", "UTFPR", "Curitiba");
         Curso agronomia = cursos.save(new Curso("Agronomia", area("08")));
