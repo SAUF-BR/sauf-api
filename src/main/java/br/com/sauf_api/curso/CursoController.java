@@ -42,13 +42,16 @@ public class CursoController {
             @RequestParam(required = false) BigDecimal notaCorteMax,
             @RequestParam(required = false) String uf,
             @RequestParam(required = false) String cidade,
+            @Parameter(description = "Id da universidade: só cursos com oferta ativa nela; "
+                    + "os números do card passam a ser os dessa universidade (D-115)")
+                    @RequestParam(required = false) UUID universidade,
             @Parameter(description = "relevancia (padrão: em mais universidades primeiro, D-111), nome, nome-desc, "
                     + "nota-corte-desc, nota-corte-asc (sem nota por último) ou duracao (menor primeiro); "
                     + "empates pelo nome (D-113)")
                     @RequestParam(defaultValue = "relevancia") OrdemCursos ordem,
             @PageableDefault(size = 12) Pageable pageable) {
 
-        var ofertas = new FiltroOfertas(modalidade, grau, duracaoSemestres, uf, cidade);
+        var ofertas = new FiltroOfertas(modalidade, grau, duracaoSemestres, uf, cidade, universidade);
 
         return service.listar(
                 new FiltroCursos(busca, area, ofertas, notaCorteMax),

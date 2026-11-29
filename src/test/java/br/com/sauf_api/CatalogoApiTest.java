@@ -287,6 +287,65 @@ class CatalogoApiTest {
                         org.hamcrest.Matchers.hasItem("ordem")));
     }
 
+    @Test
+    void filtraPorUniversidadeComOsNumerosDela() throws Exception {
+        Curso agronomia = cursos.save(new Curso("Agronomia", area("08")));
+        oferta(agronomia, uel, "uel:agronomia:londrina:integral", Modalidade.PRESENCIAL, 10, 1005, "640.00");
+        Curso medicina = cursos.save(new Curso("Medicina", area("09")));
+        oferta(medicina, uem, "uem:medicina:maringa:integral", Modalidade.PRESENCIAL, 12, 1006, "780.00");
+        // Oferta desativada (sumiu do site) não entra no filtro
+        ofertas.findAll().stream()
+                .filter(o -> o.getCurso().getId().equals(medicina.getId()))
+                .forEach(o -> {
+                    o.setAtiva(false);
+                    ofertas.save(o);
+                });
+
+        mvc.perform(get("/api/v1/cursos").param("universidade", uem.getId().toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.content[0].nome").value("Biomedicina"))
+                .andExpect(jsonPath("$.content[0].totalUniversidades").value(1))
+                .andExpect(jsonPath("$.content[0].duracaoSemestresMax").value(8))
+                .andExpect(jsonPath("$.content[0].notaCorteSisuMedia").value(712.40))
+                .andExpect(jsonPath("$.content[1].nome").value("Engenharia de Software"));
+
+        // O total bate com o "Ver os X cursos" do detalhe da universidade
+        mvc.perform(get("/api/v1/universidades/{id}", uem.getId()))
+                .andExpect(jsonPath("$.totalCursos").value(2));
+
+        mvc.perform(get("/api/v1/cursos").param("universidade", uel.getId().toString())
+                        .param("ordem", "nota-corte-asc"))
+                .andExpect(jsonPath("$.totalElements").value(3))
+                .andExpect(jsonPath("$.content[0].nome").value("Agronomia"))
+                .andExpect(jsonPath("$.content[1].nome").value("Biomedicina"))
+                .andExpect(jsonPath("$.content[1].notaCorteSisuMedia").value(698.10));
+
+        mvc.perform(get("/api/v1/cursos").param("universidade", uel.getId().toString())
+                        .param("modalidade", "ead"))
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].nome").value("Engenharia de Software"));
+
+        mvc.perform(get("/api/v1/cursos").param("universidade", uem.getId().toString())
+                        .param("busca", "bio").param("ordem", "nome").param("size", "1"))
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].nome").value("Biomedicina"));
+    }
+
+    @Test
+    void universidadeInvalidaOuInexistenteNoFiltro() throws Exception {
+        mvc.perform(get("/api/v1/cursos").param("universidade", "uem"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.universidade").exists());
+
+        mvc.perform(get("/api/v1/cursos").param("universidade", UUID.randomUUID().toString()))
+                .andExpect(status().isNotFound());
+
+        mvc.perform(get("/api/v1/docs"))
+                .andExpect(jsonPath("$.paths['/api/v1/cursos'].get.parameters[*].name",
+                        org.hamcrest.Matchers.hasItem("universidade")));
+    }
+
     private void ordem(String ordem, String... nomes) throws Exception {
         var requisicao = get("/api/v1/cursos");
         if (ordem != null) requisicao.param("ordem", ordem);

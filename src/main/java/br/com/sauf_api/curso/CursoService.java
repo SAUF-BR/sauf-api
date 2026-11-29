@@ -3,6 +3,7 @@ package br.com.sauf_api.curso;
 import br.com.sauf_api.comum.Pagina;
 import br.com.sauf_api.comum.RecursoNaoEncontradoException;
 import br.com.sauf_api.imagem.ImagensCatalogo;
+import br.com.sauf_api.instituicao.InstituicaoRepository;
 import br.com.sauf_api.oferta.EstatisticasOfertas;
 import br.com.sauf_api.oferta.FiltroOfertas;
 import br.com.sauf_api.oferta.OfertaCursoRepository;
@@ -38,18 +39,21 @@ public class CursoService {
     private final EstatisticasOfertas estatisticas;
     private final NotasSisu sisu;
     private final ImagensCatalogo imagens;
+    private final InstituicaoRepository instituicoes;
 
     public CursoService(
             CursoRepository cursos,
             OfertaCursoRepository ofertas,
             EstatisticasOfertas estatisticas,
             NotasSisu sisu,
-            ImagensCatalogo imagens) {
+            ImagensCatalogo imagens,
+            InstituicaoRepository instituicoes) {
         this.cursos = cursos;
         this.ofertas = ofertas;
         this.estatisticas = estatisticas;
         this.sisu = sisu;
         this.imagens = imagens;
+        this.instituicoes = instituicoes;
     }
 
     /**
@@ -59,6 +63,10 @@ public class CursoService {
      * são calculados em lote, sem N+1, ordenados e paginados aqui.
      */
     public Pagina<CursoResumo> listar(FiltroCursos filtro, OrdemCursos ordem, Pageable pageable) {
+        UUID universidade = filtro.ofertas().instituicaoId();
+        if (universidade != null && instituicoes.findByIdAndAtivaTrue(universidade).isEmpty()) {
+            throw new RecursoNaoEncontradoException("Universidade", universidade);
+        }
         var imagensAreas = imagens.urlsAreas();
         boolean ordemNoBanco = pageable.getSort().isSorted() || ordem == OrdemCursos.NOME || ordem == OrdemCursos.NOME_DESC;
 

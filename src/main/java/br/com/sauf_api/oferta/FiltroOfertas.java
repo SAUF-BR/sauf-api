@@ -6,16 +6,23 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public record FiltroOfertas(
         Modalidade modalidade,
         Grau grau,
         Integer duracaoSemestres,
         String uf,
-        String cidade) {
+        String cidade,
+        /** Só as ofertas desta universidade (D-115). */
+        UUID instituicaoId) {
+
+    public FiltroOfertas(Modalidade modalidade, Grau grau, Integer duracaoSemestres, String uf, String cidade) {
+        this(modalidade, grau, duracaoSemestres, uf, cidade, null);
+    }
 
     public static FiltroOfertas vazio() {
-        return new FiltroOfertas(null, null, null, null, null);
+        return new FiltroOfertas(null, null, null, null, null, null);
     }
 
     /** Oferta que aparece no catálogo. Só ofertas vindas do site existem (D-33). */
@@ -45,6 +52,9 @@ public record FiltroOfertas(
         }
         if (cidade != null && !cidade.isBlank()) {
             predicados.add(cb.equal(cb.lower(oferta.get("cidade")), cidade.trim().toLowerCase()));
+        }
+        if (instituicaoId != null) {
+            predicados.add(cb.equal(oferta.get("instituicao").get("id"), instituicaoId));
         }
         return predicados;
     }
