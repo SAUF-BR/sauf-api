@@ -112,7 +112,7 @@ class EventosStripeApiTest {
         Pagamento pagamento = pagamento("in_1");
         assertThat(pagamento.getAssinaturaId()).isEqualTo(assinatura("sub_1").getId());
         assertThat(pagamento.getStatus()).isEqualTo(StatusPagamento.PAGO);
-        assertThat(pagamento.getValorCentavos()).isEqualTo(1200);
+        assertThat(pagamento.getValorCentavos()).isEqualTo(1000);
         assertThat(pagamento.getPagoEm()).isEqualTo(Instant.ofEpochSecond(1_900_000_000L));
     }
 
@@ -141,7 +141,7 @@ class EventosStripeApiTest {
         assertThat(assinatura("sub_1").getStatus()).isEqualTo(StatusAssinatura.PAST_DUE);
         assertThat(pagamento("in_1").getStatus()).isEqualTo(StatusPagamento.FALHOU);
         assertThat(pagamento("in_1").getPagoEm()).isNull();
-        assertThat(pagamento("in_1").getValorCentavos()).isEqualTo(1200);
+        assertThat(pagamento("in_1").getValorCentavos()).isEqualTo(1000);
 
         stripeTemAssinatura(subscription("sub_1", "active", "price_plus"));
         stripeTemInvoice(invoice("in_1", "sub_1", "paid"));
@@ -408,8 +408,8 @@ class EventosStripeApiTest {
         invoice.setId(id);
         invoice.setStatus(status);
         invoice.setParent(parent);
-        invoice.setAmountDue(1200L);
-        invoice.setAmountPaid("paid".equals(status) ? 1200L : 0L);
+        invoice.setAmountDue(1000L);
+        invoice.setAmountPaid("paid".equals(status) ? 1000L : 0L);
         invoice.setStatusTransitions(transicoes);
         return invoice;
     }
