@@ -48,6 +48,9 @@ spring:
 # Porta: o Railway (e o Render) passam a porta na variável PORT (D-110); local continua 8080
 server:
   port: ${PORT:8080}
+  # Atrás do proxy da Railway o HTTPS termina antes da API; sem isso as URLs das imagens saem
+  # com http e o Android bloqueia
+  forward-headers-strategy: framework
 
 sauf:
   mail:
